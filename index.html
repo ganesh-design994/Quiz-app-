@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz</title>
+</head>
+<body>
+
+<h1>My Quiz</h1>
+
+<p>1. Capital of India</p>
+<button onclick="answer(1, 'A')">A. Assam</button>
+<button onclick="answer(1, 'B')">B. New Delhi</button>
+<button onclick="answer(1, 'C')">C. Andhra Pradesh</button>
+<button onclick="answer(1, 'D')">D. Telengana</button>
+
+<p>2. 5+5 =</p>
+<button onclick="answer(2, 'A')">A. 10</button>
+<button onclick="answer(2, 'B')">B. 20</button>
+<button onclick="answer(2, 'C')">C. 25</button>
+<button onclick="answer(2, 'D')">D. 12</button>
+
+<p>3. Ride movie hero</p>
+<button onclick="answer(3, 'A')">A. Nani</button>
+<button onclick="answer(3, 'B')">B. Surya</button>
+<button onclick="answer(3, 'C')">C. Nithin</button>
+<button onclick="answer(3, 'D')">D. Rana</button>
+
+<p>4. Google CEO</p>
+<button onclick="answer(4, 'A')">A. Sundar Pichai</button>
+<button onclick="answer(4, 'B')">B. Bill Gates</button>
+<button onclick="answer(4, 'C')">C. Elon Musk</button>
+<button onclick="answer(4, 'D')">D. Ganesh</button>
+
+<h2 id="result"></h2>
+
+<script>
+let score = 0;
+let answered = 0;
+
+function answer(question, choice) {
+
+    if (question == 1 && choice == 'B') score++;
+    if (question == 2 && choice == 'A') score++;
+    if (question == 3 && choice == 'A') score++;
+    if (question == 4 && choice == 'A') score++;
+
+    answered++;
+
+    if (answered == 4) {
+        document.getElementById("result").innerHTML =
+            "Your score: " + score +
+            (score > 2 ? "<br>Awesome congrats!" : "<br>Best of Luck");
+    }
+}
+</script>
+
+</body>
+</html>
